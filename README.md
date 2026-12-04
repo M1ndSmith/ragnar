@@ -27,7 +27,7 @@ npm install
 npm run dev
 ```
 
-`make docker-up` starts Postgres, Qdrant, Valkey, MiniStack, and the API. The app service depends on the three data stores. MiniStack is the local AWS emulator on `127.0.0.1:4566`. Open the desk at `http://127.0.0.1:3000` and the API docs at `http://127.0.0.1:8000/docs`.
+`make docker-up` starts Postgres, Qdrant, Valkey, MiniStack, and the API. The app service depends on the three data stores. The desk uses Postgres, Qdrant, and Valkey. MiniStack is the local AWS emulator on `127.0.0.1:4566`. [`terraform apply`](terraform/README.md) in `terraform/` creates objects there, and the API does not call them. Open the desk at `http://127.0.0.1:3000` and the API docs at `http://127.0.0.1:8000/docs`.
 
 ## Features
 
@@ -63,7 +63,7 @@ The desk quotes the beacon code from the field guide, then the Command Palette s
 
 * **Python** — `3.13`
 * **uv** — Installs the API dependencies
-* **Docker** — Docker Compose runs Postgres, Qdrant, Valkey, and the API
+* **Docker** — Docker Compose runs Postgres, Qdrant, Valkey, MiniStack, and the API
 * **Node.js** — `20` or newer, for the desk in `web/`
 * **Model access** — One of `GROQ_API_KEY`, `NVIDIA_API_KEY`, or `OPENAI_API_KEY` in `.env.development`, or a local Ollama server
 
