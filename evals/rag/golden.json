@@ -1,0 +1,17 @@
+[
+  {
+    "question": "What is the warehouse beacon code?",
+    "reference": "The warehouse beacon code is NW-4419.",
+    "source": "field-guide.md"
+  },
+  {
+    "question": "What time does Dock 3 close?",
+    "reference": "Dock 3 closes at 18:00.",
+    "source": "field-guide.md"
+  },
+  {
+    "question": "Who is the night supervisor?",
+    "reference": "The night supervisor is Mara Ellison.",
+    "source": "field-guide.md"
+  }
+]

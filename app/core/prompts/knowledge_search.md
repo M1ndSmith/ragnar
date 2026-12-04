@@ -1,0 +1,1 @@
+Search documents this user has uploaded. Use this when the answer may be in those files, including names, error codes, and section text. Do not use it for live web pages or for facts remembered from earlier chats. Pass a short search query, not the whole conversation.

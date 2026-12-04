@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #201f20;
+  --card: #f7f6f6;
+  --muted: #f7f6f6;
+  --muted-foreground: #494949;
+  --accent: #2e5bff;
+  --accent-secondary: #201f20;
+  --accent-tertiary: #494949;
+  --border: #e0e0df;
+  --input: #ffffff;
+  --ring: #2e5bff;
+  --destructive: #b42318;
+  --inverse: #141314;
+  --inverse-foreground: #fcfcfd;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-tertiary: var(--accent-tertiary);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --font-display: var(--font-host);
+  --font-label: var(--font-host);
+  --font-mono: var(--font-host);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-host), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: #2e5bff;
+  color: #fcfcfd;
+}
+
+.caret {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}

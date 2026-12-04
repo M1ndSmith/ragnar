@@ -1,0 +1,91 @@
+# Behavior settings. Secrets and machine addresses stay in the environment.
+# A set environment variable with the same name replaces the value here.
+
+defaults:
+  project_name: RAGnar
+  version: "1.0.0"
+  description: A signed-in user uploads a file, and the API searches that file and streams an answer.
+  api_v1_str: /api/v1
+  debug: false
+  langfuse_tracing_enabled: true
+  langfuse_host: https://cloud.langfuse.com
+  # Null leaves provider detection in charge of the model id.
+  ollama_models: null
+  default_llm_model: null
+  long_term_memory_model: null
+  long_term_memory_embedder_model: null
+  session_naming_enabled: true
+  default_llm_temperature: 0.2
+  max_tokens: 2000
+  max_llm_call_retries: 3
+  llm_total_timeout: 60
+  long_term_memory_collection_name: longterm_memory
+  jwt_algorithm: HS256
+  jwt_access_token_expire_days: 30
+  log_dir: logs
+  log_level: INFO
+  log_format: json
+  profiling_dir: /tmp/fastapi_profiles
+  profiling_threshold_seconds: 2.0
+  postgres_pool_size: 20
+  postgres_max_overflow: 10
+  valkey_db: 0
+  valkey_max_connections: 20
+  cache_ttl_seconds: 60
+  qdrant_collection: documents
+  rag_child_chunk_size: 800
+  rag_child_chunk_overlap: 100
+  rag_top_k: 4
+  rag_max_upload_bytes: 20971520
+  rate_limit_default:
+    - 200 per day
+    - 50 per hour
+  rate_limits:
+    chat:
+      - 30 per minute
+    chat_stream:
+      - 20 per minute
+    messages:
+      - 50 per minute
+    register:
+      - 10 per hour
+    login:
+      - 20 per minute
+    root:
+      - 10 per minute
+    health:
+      - 20 per minute
+    documents:
+      - 10 per minute
+  evaluation_llm: null
+  evaluation_sleep_time: 10
+
+development:
+  debug: true
+  log_level: DEBUG
+  log_format: console
+  rate_limit_default:
+    - 1000 per day
+    - 200 per hour
+
+staging:
+  debug: false
+  log_level: INFO
+  rate_limit_default:
+    - 500 per day
+    - 100 per hour
+
+production:
+  debug: false
+  log_level: WARNING
+  rate_limit_default:
+    - 200 per day
+    - 50 per hour
+
+test:
+  debug: true
+  log_level: DEBUG
+  log_format: console
+  rate_limit_default:
+    - 1000 per day
+    - 1000 per hour
